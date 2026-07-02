@@ -7,16 +7,33 @@ document.addEventListener('click', function (e) {
   }
 });
 
-// Contact form: front-end only. Replace the form `action` with a real
-// endpoint (Formspree, Netlify Forms, etc.) to receive submissions.
+// Contact form: submits to Web3Forms via AJAX so the visitor stays on the page.
 var form = document.querySelector('#enquiry-form');
-if (form && form.getAttribute('action') === '#') {
+if (form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = document.querySelector('#form-msg');
-    if (msg) {
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Sending\u2026';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (res) { return res.json(); }).then(function (data) {
       msg.style.display = 'block';
-      msg.textContent = 'Thanks, this form needs connecting to an email service before it can send. For now please email info@dunnettgroup.com.';
-    }
+      if (data.success) {
+        msg.textContent = 'Thank you \u2014 your enquiry has been sent. We\u2019ll be in touch shortly.';
+        form.reset();
+      } else {
+        msg.textContent = 'Sorry, something went wrong. Please email info@dunnettgroup.com instead.';
+      }
+    }).catch(function () {
+      msg.style.display = 'block';
+      msg.textContent = 'Sorry, something went wrong. Please email info@dunnettgroup.com instead.';
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'Send enquiry';
+    });
   });
 }

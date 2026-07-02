@@ -60,7 +60,11 @@
 
       <div class="contact-card">
         <p class="contact-card-label">Send an enquiry</p>
-        <form id="enquiry-form" action="#" method="POST">
+        <form id="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New enquiry from dunnettgroup.com" />
+          <input type="hidden" name="from_name" value="Dunnett Group Website" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="field">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required />
