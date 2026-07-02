@@ -23,7 +23,7 @@ if (form) {
     }).then(function (res) { return res.json(); }).then(function (data) {
       msg.style.display = 'block';
       if (data.success) {
-        msg.textContent = 'Thank you \u2014 your enquiry has been sent. We\u2019ll be in touch shortly.';
+        msg.textContent = 'Thank you, your enquiry has been sent. We\u2019ll be in touch shortly.';
         form.reset();
       } else {
         msg.textContent = 'Sorry, something went wrong. Please email info@dunnettgroup.com instead.';
