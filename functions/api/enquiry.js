@@ -10,25 +10,26 @@ const esc = (s) =>
 function buildHtml(d) {
   const row = (label, value, extra) => `
     <tr>
-      <td style="padding:10px 16px;border-bottom:1px solid #E5DFD3;font-family:Georgia,serif;font-size:13px;color:#4A5568;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:top;">${label}</td>
-      <td style="padding:10px 16px;border-bottom:1px solid #E5DFD3;font-family:Georgia,serif;font-size:15px;color:#2C2A26;${extra || ""}">${value}</td>
+      <td style="padding:10px 16px;border-bottom:1px solid #E5DFD3;font-family:'Montserrat',Arial,Helvetica,sans-serif;font-weight:600;font-size:12px;color:#4A5568;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:top;">${label}</td>
+      <td style="padding:10px 16px;border-bottom:1px solid #E5DFD3;font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:15px;color:#2C2A26;${extra || ""}">${value}</td>
     </tr>`;
 
   return `<!DOCTYPE html>
 <html>
+<head><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap');</style></head>
 <body style="margin:0;padding:0;background:#F2EEE6;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2EEE6;padding:32px 12px;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(31,58,95,.12);">
         <tr>
           <td style="background:#1F3A5F;padding:28px 32px;border-bottom:4px solid #C2A14A;">
-            <div style="font-family:Georgia,serif;color:#C2A14A;font-size:12px;letter-spacing:.25em;text-transform:uppercase;">New enquiry</div>
-            <div style="font-family:Georgia,serif;color:#FFFFFF;font-size:24px;margin-top:6px;">DUNNETT GROUP</div>
+            <div style="font-family:'Montserrat',Arial,Helvetica,sans-serif;font-weight:600;color:#C2A14A;font-size:12px;letter-spacing:.25em;text-transform:uppercase;">New enquiry</div>
+            <div style="font-family:'Montserrat',Arial,Helvetica,sans-serif;font-weight:700;color:#FFFFFF;font-size:24px;margin-top:6px;">DUNNETT GROUP</div>
           </td>
         </tr>
         <tr>
           <td style="padding:28px 32px 8px;">
-            <p style="font-family:Georgia,serif;font-size:15px;color:#2C2A26;margin:0 0 18px;">
+            <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:15px;color:#2C2A26;margin:0 0 18px;">
               A new enquiry has been submitted through the website contact form.
             </p>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E5DFD3;border-radius:6px;">
@@ -38,14 +39,14 @@ function buildHtml(d) {
               ${row("Enquiry type", esc(d.interest))}
               ${row("Message", esc(d.message).replace(/\n/g, "<br>") || "&mdash;", "line-height:1.55;")}
             </table>
-            <p style="font-family:Georgia,serif;font-size:13px;color:#4A5568;margin:20px 0 24px;">
+            <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:13px;color:#4A5568;margin:20px 0 24px;">
               Reply directly to this email to respond to ${esc(d.name)}.
             </p>
           </td>
         </tr>
         <tr>
           <td style="background:#F2EEE6;padding:16px 32px;border-top:1px solid #E5DFD3;">
-            <span style="font-family:Georgia,serif;font-size:12px;color:#4A5568;">
+            <span style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:12px;color:#4A5568;">
               Sent automatically from <a href="https://dunnettgroup.com" style="color:#1F3A5F;">dunnettgroup.com</a>
             </span>
           </td>
@@ -61,33 +62,34 @@ function buildHtml(d) {
 function buildConfirmHtml(d) {
   return `<!DOCTYPE html>
 <html>
+<head><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap');</style></head>
 <body style="margin:0;padding:0;background:#F2EEE6;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2EEE6;padding:32px 12px;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(31,58,95,.12);">
         <tr>
           <td style="background:#1F3A5F;padding:28px 32px;border-bottom:4px solid #C2A14A;">
-            <div style="font-family:Georgia,serif;color:#C2A14A;font-size:12px;letter-spacing:.25em;text-transform:uppercase;">Enquiry received</div>
-            <div style="font-family:Georgia,serif;color:#FFFFFF;font-size:24px;margin-top:6px;">DUNNETT GROUP</div>
+            <div style="font-family:'Montserrat',Arial,Helvetica,sans-serif;font-weight:600;color:#C2A14A;font-size:12px;letter-spacing:.25em;text-transform:uppercase;">Enquiry received</div>
+            <div style="font-family:'Montserrat',Arial,Helvetica,sans-serif;font-weight:700;color:#FFFFFF;font-size:24px;margin-top:6px;">DUNNETT GROUP</div>
           </td>
         </tr>
         <tr>
           <td style="padding:28px 32px;">
-            <p style="font-family:Georgia,serif;font-size:16px;color:#2C2A26;margin:0 0 14px;">Hello ${esc(d.name)},</p>
-            <p style="font-family:Georgia,serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 14px;">
-              Thank you for getting in touch. Your enquiry has been received and a member of the team will be in touch shortly.
+            <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:16px;color:#2C2A26;margin:0 0 14px;">Hello ${esc(d.name)},</p>
+            <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 14px;">
+              Thank you for getting in touch. Your enquiry has been received and a member of the team will be in touch soon.
             </p>
-            <p style="font-family:Georgia,serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 22px;">
+            <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 22px;">
               If you would prefer to speak sooner, you can book a discovery call at a time that suits you.
             </p>
             <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#C2A14A;border-radius:4px;">
-              <a href="https://dunnettgroup.com/book" style="display:inline-block;padding:12px 22px;font-family:Georgia,serif;font-size:14px;color:#1F3A5F;text-decoration:none;font-weight:bold;">Book a discovery call</a>
+              <a href="https://dunnettgroup.com/book" style="display:inline-block;padding:12px 22px;font-family:'Montserrat',Arial,Helvetica,sans-serif;font-size:14px;color:#1F3A5F;text-decoration:none;font-weight:700;">Book a discovery call</a>
             </td></tr></table>
           </td>
         </tr>
         <tr>
           <td style="background:#F2EEE6;padding:16px 32px;border-top:1px solid #E5DFD3;">
-            <span style="font-family:Georgia,serif;font-size:12px;color:#4A5568;">
+            <span style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:12px;color:#4A5568;">
               Dunnett Group &bull; Environmental, Health &amp; Safety &bull; <a href="https://dunnettgroup.com" style="color:#1F3A5F;">dunnettgroup.com</a>
             </span>
           </td>
@@ -160,7 +162,7 @@ export async function onRequestPost({ request, env }) {
         reply_to: env.ENQUIRY_TO || "info@dunnettgroup.com",
         subject: "We've received your enquiry - Dunnett Group",
         html: buildConfirmHtml(d),
-        text: `Hello ${d.name},\n\nThank you for getting in touch. Your enquiry has been received and a member of the team will be in touch shortly.\n\nIf you would prefer to speak sooner, book a discovery call: https://dunnettgroup.com/book\n\nDunnett Group\ndunnettgroup.com`,
+        text: `Hello ${d.name},\n\nThank you for getting in touch. Your enquiry has been received and a member of the team will be in touch soon.\n\nIf you would prefer to speak sooner, book a discovery call: https://dunnettgroup.com/book\n\nDunnett Group\ndunnettgroup.com`,
       }),
     });
   } catch (e) {}
