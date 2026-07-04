@@ -75,12 +75,12 @@ function buildConfirmHtml(d) {
         </tr>
         <tr>
           <td style="padding:28px 32px;">
-            <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:16px;color:#2C2A26;margin:0 0 14px;">Hello ${esc(d.name)},</p>
+            <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:15px;color:#2C2A26;margin:0 0 14px;">Hello ${esc(d.name)},</p>
             <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 14px;">
               Thank you for getting in touch. Your enquiry has been received and a member of the team will be in touch soon.
             </p>
             <p style="font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 22px;">
-              If you would prefer to speak sooner, you can book a discovery call at a time that suits you.
+              If you would prefer, you can book a discovery call at a time that suits you.
             </p>
             <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#C2A14A;border-radius:4px;">
               <a href="https://dunnettgroup.com/book" style="display:inline-block;padding:12px 22px;font-family:'Montserrat',Arial,Helvetica,sans-serif;font-size:14px;color:#1F3A5F;text-decoration:none;font-weight:700;">Book a discovery call</a>
@@ -162,7 +162,7 @@ export async function onRequestPost({ request, env }) {
         reply_to: env.ENQUIRY_TO || "info@dunnettgroup.com",
         subject: "We've received your enquiry - Dunnett Group",
         html: buildConfirmHtml(d),
-        text: `Hello ${d.name},\n\nThank you for getting in touch. Your enquiry has been received and a member of the team will be in touch soon.\n\nIf you would prefer to speak sooner, book a discovery call: https://dunnettgroup.com/book\n\nDunnett Group\ndunnettgroup.com`,
+        text: `Hello ${d.name},\n\nThank you for getting in touch. Your enquiry has been received and a member of the team will be in touch soon.\n\nIf you would prefer, you can book a discovery call: https://dunnettgroup.com/book\n\nDunnett Group\ndunnettgroup.com`,
       }),
     });
   } catch (e) {}
