@@ -101,6 +101,17 @@ function buildConfirmHtml(d) {
 </html>`;
 }
 
+async function slack(env, text) {
+  if (!env.SLACK_WEBHOOK_URL) return;
+  try {
+    await fetch(env.SLACK_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+  } catch (e) {}
+}
+
 export async function onRequestPost({ request, env }) {
   const json = (obj, status = 200) =>
     new Response(JSON.stringify(obj), {
@@ -139,6 +150,7 @@ export async function onRequestPost({ request, env }) {
     body: JSON.stringify({
       from: "Dunnett Group Website <enquiries@dunnettgroup.com>",
       to: [env.ENQUIRY_TO || "info@dunnettgroup.com"],
+      ...(env.ENQUIRY_BCC ? { bcc: [env.ENQUIRY_BCC] } : {}),
       reply_to: d.email,
       subject: `New enquiry from ${d.name}${d.company ? " (" + d.company + ")" : ""}`,
       html: buildHtml(d),
@@ -146,7 +158,12 @@ export async function onRequestPost({ request, env }) {
     }),
   });
 
-  if (!res.ok) return json({ success: false, message: "Email service error" }, 502);
+  if (!res.ok) {
+    await slack(env, `:rotating_light: *Enquiry email FAILED to send* (Resend ${res.status}) — from ${d.name} <${d.email}>. Check the Resend dashboard.`);
+    return json({ success: false, message: "Email service error" }, 502);
+  }
+
+  await slack(env, `:email: *New enquiry on dunnettgroup.com*\n*${d.name}*${d.company ? " — " + d.company : ""} <${d.email}>\n_${d.interest}_\n>${d.message.slice(0, 300).replace(/\n/g, " ")}`);
 
   // Confirmation to the enquirer; failure here never fails the enquiry itself
   try {
