@@ -420,7 +420,9 @@ form textarea { min-height:140px; resize:vertical; }
 .footer-brand b { font-family:"Montserrat",sans-serif; color:#fff; font-size:1.15rem; letter-spacing:.04em; display:block; margin-bottom:.6rem; }
 .footer-links { list-style:none; margin:0; padding:0; }
 .footer-links li { margin-bottom:.5rem; }
-.footer-bottom { border-top:1px solid rgba(255,255,255,.12); margin-top:2.5rem; padding-top:1.5rem; font-size:.82rem; color:#7e8a9a; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.12); margin-top:2.5rem; padding-top:1.5rem; font-size:.82rem; color:#7e8a9a;
+  display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+.footer-bottom .site-credit { white-space:nowrap; }
 .footer-bottom a { color:#7e8a9a; }
 .footer-bottom a:hover { color: var(--gold); }
 
