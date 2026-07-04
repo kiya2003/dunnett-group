@@ -57,6 +57,48 @@ function buildHtml(d) {
 </html>`;
 }
 
+
+function buildConfirmHtml(d) {
+  return `<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#F2EEE6;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2EEE6;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(31,58,95,.12);">
+        <tr>
+          <td style="background:#1F3A5F;padding:28px 32px;border-bottom:4px solid #C2A14A;">
+            <div style="font-family:Georgia,serif;color:#C2A14A;font-size:12px;letter-spacing:.25em;text-transform:uppercase;">Enquiry received</div>
+            <div style="font-family:Georgia,serif;color:#FFFFFF;font-size:24px;margin-top:6px;">DUNNETT GROUP</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:28px 32px;">
+            <p style="font-family:Georgia,serif;font-size:16px;color:#2C2A26;margin:0 0 14px;">Hello ${esc(d.name)},</p>
+            <p style="font-family:Georgia,serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 14px;">
+              Thank you for getting in touch. Your enquiry has been received and a member of the team will be in touch shortly.
+            </p>
+            <p style="font-family:Georgia,serif;font-size:15px;color:#2C2A26;line-height:1.6;margin:0 0 22px;">
+              If you would prefer to speak sooner, you can book a discovery call at a time that suits you.
+            </p>
+            <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#C2A14A;border-radius:4px;">
+              <a href="https://dunnettgroup.com/book" style="display:inline-block;padding:12px 22px;font-family:Georgia,serif;font-size:14px;color:#1F3A5F;text-decoration:none;font-weight:bold;">Book a discovery call</a>
+            </td></tr></table>
+          </td>
+        </tr>
+        <tr>
+          <td style="background:#F2EEE6;padding:16px 32px;border-top:1px solid #E5DFD3;">
+            <span style="font-family:Georgia,serif;font-size:12px;color:#4A5568;">
+              Dunnett Group &bull; Environmental, Health &amp; Safety &bull; <a href="https://dunnettgroup.com" style="color:#1F3A5F;">dunnettgroup.com</a>
+            </span>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
 export async function onRequestPost({ request, env }) {
   const json = (obj, status = 200) =>
     new Response(JSON.stringify(obj), {
@@ -94,7 +136,7 @@ export async function onRequestPost({ request, env }) {
     },
     body: JSON.stringify({
       from: "Dunnett Group Website <enquiries@dunnettgroup.com>",
-      to: ["info@dunnettgroup.com"],
+      to: [env.ENQUIRY_TO || "info@dunnettgroup.com"],
       reply_to: d.email,
       subject: `New enquiry from ${d.name}${d.company ? " (" + d.company + ")" : ""}`,
       html: buildHtml(d),
@@ -103,5 +145,25 @@ export async function onRequestPost({ request, env }) {
   });
 
   if (!res.ok) return json({ success: false, message: "Email service error" }, 502);
+
+  // Confirmation to the enquirer; failure here never fails the enquiry itself
+  try {
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Dunnett Group <enquiries@dunnettgroup.com>",
+        to: [d.email],
+        reply_to: env.ENQUIRY_TO || "info@dunnettgroup.com",
+        subject: "We've received your enquiry - Dunnett Group",
+        html: buildConfirmHtml(d),
+        text: `Hello ${d.name},\n\nThank you for getting in touch. Your enquiry has been received and a member of the team will be in touch shortly.\n\nIf you would prefer to speak sooner, book a discovery call: https://dunnettgroup.com/book\n\nDunnett Group\ndunnettgroup.com`,
+      }),
+    });
+  } catch (e) {}
+
   return json({ success: true });
 }
