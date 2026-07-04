@@ -60,10 +60,7 @@
 
       <div class="contact-card">
         <p class="contact-card-label">Send an enquiry</p>
-        <form id="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="5b7831c0-88aa-4448-a994-4563234b6097" />
-          <input type="hidden" name="subject" value="New enquiry from dunnettgroup.com" />
-          <input type="hidden" name="from_name" value="Dunnett Group Website" />
+        <form id="enquiry-form" action="/api/enquiry" method="POST">
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="field">
             <label for="name">Name</label>
