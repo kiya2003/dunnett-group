@@ -126,8 +126,25 @@ export async function onRequestPost({ request, env }) {
     return json({ success: false, message: "Invalid form data" }, 400);
   }
 
-  // Honeypot: silently accept bot submissions without sending anything
-  if (form.get("botcheck")) return json({ success: true });
+  // ---- Spam defences: every failure is silently "accepted" so bots learn nothing ----
+  const silentOk = () => json({ success: true });
+
+  // 1. Honeypot
+  if (form.get("botcheck")) return silentOk();
+
+  // 2. Origin must be the site itself (browser fetch always sends it)
+  const origin = request.headers.get("Origin") || "";
+  if (!/^https:\/\/(www\.)?dunnettgroup\.com$/.test(origin)) return silentOk();
+
+  // 3. Time trap: real visitors take more than 4s to fill the form.
+  //    The field is added by script.js on submit; direct POSTs never have it.
+  const elapsed = parseInt(form.get("elapsed"), 10);
+  if (!Number.isFinite(elapsed) || elapsed < 4000) return silentOk();
+
+  // 4. Known spam-campaign content: links, or non-English "what is your price" asks
+  const rawMsg = (form.get("message") || "").toString();
+  const spamWords = /(ver\u00f0|harga|\u1ecdn\u1ee5ah\u1ecba|\u00e1r\u00e1t|precio|pre\u00e7o|prezzo|\u0446\u0435\u043d\u0430|\u0446\u0456\u043d\u0430|\u0633\u0639\u0631|\u4ef7\u683c|\u50f9\u683c|gi\u00e1 c\u1ea3|fiyat|hinta|\u03c4\u03b9\u03bc\u03ae|\u05de\u05d7\u05d9\u05e8|\u0915\u0940\u092e\u0924|\u09a6\u09be\u09ae|\u0e23\u0e32\u0e04\u0e32|\uac00\uaca9|\u4fa1\u683c)/i;
+  if (/https?:\/\//i.test(rawMsg) || spamWords.test(rawMsg)) return silentOk();
 
   const d = {
     name: (form.get("name") || "").toString().trim().slice(0, 200),

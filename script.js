@@ -10,8 +10,16 @@ document.addEventListener('click', function (e) {
 // Contact form: submits to Web3Forms via AJAX so the visitor stays on the page.
 var form = document.querySelector('#enquiry-form');
 if (form) {
+  var formLoadedAt = Date.now();
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var el = form.querySelector('input[name="elapsed"]');
+    if (!el) {
+      el = document.createElement('input');
+      el.type = 'hidden'; el.name = 'elapsed';
+      form.appendChild(el);
+    }
+    el.value = String(Date.now() - formLoadedAt);
     var msg = document.querySelector('#form-msg');
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
